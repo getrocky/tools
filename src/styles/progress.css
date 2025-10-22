@@ -1,0 +1,76 @@
+.progress-indicator {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 100px;
+  z-index: 100;
+  transition: opacity 0.3s ease;
+}
+
+.progress-indicator:hover {
+  opacity: 1;
+}
+
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.progress-dot:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.2);
+}
+
+.progress-dot.active {
+  background: rgba(255, 255, 255, 0.9);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.progress-counter {
+  margin-left: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .progress-indicator {
+    bottom: 20px;
+    padding: 12px 24px;
+    gap: 8px;
+  }
+  
+  .progress-dot {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .progress-dot.active {
+    width: 18px;
+  }
+  
+  .progress-counter {
+    font-size: 12px;
+  }
+}
+
+@media print {
+  .progress-indicator {
+    display: none;
+  }
+}
